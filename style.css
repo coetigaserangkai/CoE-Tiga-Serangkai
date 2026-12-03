@@ -218,6 +218,9 @@ header.nav{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12p
 .logos div{background:var(--bg);border-radius:var(--radius);height:88px;display:grid;place-items:center;padding:12px;transition:.25s}
 .logos div:hover{box-shadow:var(--shadow);background:#fff;transform:translateY(-3px)}
 .logos img{max-height:62px;max-width:100%;object-fit:contain}
+#mitra-kementerian .logos{grid-template-columns:repeat(4,minmax(0,220px));justify-content:center;gap:16px}
+#mitra-kementerian .logos div{height:128px}
+#mitra-kementerian .logos img{max-height:100px;mix-blend-mode:multiply}
 .strategic{margin-top:40px;background:var(--teal-dark);color:#fff;border-radius:var(--radius);padding:30px 34px;display:flex;gap:24px;align-items:center;box-shadow:var(--shadow)}
 .strategic .ic{flex:0 0 60px;height:60px;border-radius:50%;background:var(--teal);display:grid;place-items:center;font-size:28px}
 .strategic h3{font-size:18px;margin-bottom:4px}
