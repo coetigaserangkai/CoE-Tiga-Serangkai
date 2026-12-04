@@ -75,19 +75,24 @@ document.addEventListener('DOMContentLoaded', () => {
       counters.forEach(el => {
         const target = Number(el.dataset.count);
         const suffix = el.dataset.suffix || '';
+        const formatter = el.dataset.format ? new Intl.NumberFormat(el.dataset.format) : null;
         const duration = 1500;
         const startTime = performance.now();
+
+        function formatValue(value) {
+          return (formatter ? formatter.format(value) : value) + suffix;
+        }
 
         function updateCounter(currentTime) {
           const progress = Math.min((currentTime - startTime) / duration, 1);
           const value = Math.floor(progress * target);
 
-          el.textContent = value + suffix;
+          el.textContent = formatValue(value);
 
           if (progress < 1) {
             requestAnimationFrame(updateCounter);
           } else {
-            el.textContent = target + suffix;
+            el.textContent = formatValue(target);
           }
         }
 
